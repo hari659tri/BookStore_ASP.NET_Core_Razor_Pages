@@ -1,0 +1,47 @@
+@page
+@model BookStore.Pages.Orders.IndexModel
+
+<h2 class="mb-4">My Orders</h2>
+
+<table class="table table-bordered">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Order</th>
+
+            <th>Date</th>
+
+            <th>Total</th>
+
+            <th>Status</th>
+
+            <th>Payment</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    @foreach(var order in Model.Orders)
+    {
+        <tr>
+
+            <td>#@order.Id</td>
+
+            <td>@order.OrderDate.ToShortDateString()</td>
+
+            <td>₹@order.TotalAmount</td>
+
+            <td>@order.Status</td>
+
+            <td>@order.PaymentStatus</td>
+
+        </tr>
+    }
+
+    </tbody>
+
+</table>

@@ -1,0 +1,49 @@
+@page "{id:int}"
+@model BookStore.Pages.Admin.Books.DetailsModel
+
+<h2 class="mb-4">Book Details</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Title</th>
+        <td>@Model.Book.Title</td>
+    </tr>
+
+    <tr>
+        <th>Author</th>
+        <td>@Model.Book.Author</td>
+    </tr>
+
+    <tr>
+        <th>Category</th>
+        <td>@Model.Book.Category?.Name</td>
+    </tr>
+
+    <tr>
+        <th>Price</th>
+        <td>₹@Model.Book.Price</td>
+    </tr>
+
+    <tr>
+        <th>Stock</th>
+        <td>@Model.Book.StockQuantity</td>
+    </tr>
+
+    <tr>
+        <th>Description</th>
+        <td>@Model.Book.Description</td>
+    </tr>
+
+</table>
+
+<a asp-page="Edit"
+   asp-route-id="@Model.Book.Id"
+   class="btn btn-warning">
+    Edit
+</a>
+
+<a asp-page="Index"
+   class="btn btn-secondary">
+    Back
+</a>

@@ -1,0 +1,158 @@
+@page
+@model BookStore.Pages.Admin.Orders.IndexModel
+
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>
+            📦 Manage Orders
+        </h2>
+
+        <span class="badge bg-dark fs-6">
+            Total Orders : @Model.Orders.Count
+        </span>
+
+    </div>
+
+    @if (Model.Orders.Any())
+    {
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>Order</th>
+
+                                <th>Customer</th>
+
+                                <th>Date</th>
+
+                                <th>Total</th>
+
+                                <th>Payment</th>
+
+                                <th>Status</th>
+
+                                <th width="120">
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        @foreach (var order in Model.Orders)
+                        {
+                            <tr>
+
+                                <td>
+                                    <strong>#@order.Id</strong>
+                                </td>
+
+                                <td>
+                                    @order.User?.UserName
+                                </td>
+
+                                <td>
+                                    @order.OrderDate.ToString("dd MMM yyyy")
+                                </td>
+
+                                <td class="fw-bold text-success">
+                                    ₹@order.TotalAmount
+                                </td>
+
+                                <td>
+
+                                    @if (order.PaymentStatus == "Paid")
+                                    {
+                                        <span class="badge bg-success">
+                                            Paid
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            Pending
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <td>
+
+                                    @if (order.Status == "Pending")
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            Pending
+                                        </span>
+                                    }
+                                    else if (order.Status == "Processing")
+                                    {
+                                        <span class="badge bg-info">
+                                            Processing
+                                        </span>
+                                    }
+                                    else if (order.Status == "Delivered")
+                                    {
+                                        <span class="badge bg-success">
+                                            Delivered
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            @order.Status
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <td>
+
+                                    <a asp-page="Details"
+                                       asp-route-id="@order.Id"
+                                       class="btn btn-outline-primary btn-sm">
+
+                                        Details
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+
+            <h5>No orders found.</h5>
+
+        </div>
+    }
+
+</div>

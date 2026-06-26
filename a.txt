@@ -1,0 +1,92 @@
+BookStore
+│
+├── Data
+│   └── ApplicationDbContext.cs
+│
+├── Models
+│   ├── ApplicationUser.cs
+│   ├── Book.cs
+│   ├── Category.cs
+│   ├── Order.cs
+│   └── OrderItem.cs
+│
+├── Services
+│   ├── RoleSeeder.cs
+│   ├── CartService.cs
+│   └── PaymentService.cs
+│
+├── Repositories
+│
+├── Interfaces
+│
+├── Pages
+│   ├── Account
+│   ├── Admin
+│   ├── Books
+│   ├── Cart
+│   └── Orders
+│
+├── wwwroot
+│
+├── Migrations
+│
+└── Program.cs
+
+
+
+
+BookStore
+│
+├── Authentication
+│      ✔ Login
+│      ✔ Register
+│      ✔ Logout
+│      ✔ Admin/User Roles
+│
+├── Admin
+│      ✔ Dashboard
+│      ✔ Category CRUD
+│      ✔ Book CRUD
+│      ✔ Orders
+│
+├── User
+│      ✔ Home
+│      ✔ Browse Books
+│      ✔ Search
+│      ✔ Book Details
+│      ✔ Cart
+│      ✔ Checkout
+│
+├── Payments
+│      ✔ Stripe
+│
+├── Orders
+│      ✔ History
+│
+└── Profile
+
+
+stripe test card:
+
+Card Number:
+4242 4242 4242 4242
+
+Expiry:
+Any future date
+Example: 12/34
+
+CVC:
+123
+
+ZIP:
+12345
+
+
+
+//for the Admin Pannel:
+
+EMAIL: admin@bookstore.com 
+Password: Admin@123
+
+
+

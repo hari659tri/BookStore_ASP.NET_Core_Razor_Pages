@@ -1,0 +1,81 @@
+@using Microsoft.AspNetCore.Identity
+@using BookStore.Models
+
+@inject SignInManager<ApplicationUser> SignInManager
+
+<ul class="navbar-nav align-items-center">
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item me-2">
+
+            <span class="nav-link text-warning fw-semibold">
+
+                Hello, @User.Identity?.Name
+
+            </span>
+
+        </li>
+
+        <li class="nav-item me-2">
+
+            <a asp-page="/Profile/Index"
+               class="btn btn-outline-light">
+
+                Profile
+
+            </a>
+
+        </li>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <li class="nav-item me-2">
+
+                <a asp-page="/Admin/Index"
+                   class="btn btn-warning">
+
+                    Admin
+
+                </a>
+
+            </li>
+        }
+
+        <li class="nav-item">
+
+            <a asp-page="/Account/Logout"
+               class="btn btn-danger">
+
+                Logout
+
+            </a>
+
+        </li>
+    }
+    else
+    {
+        <li class="nav-item me-2">
+
+            <a asp-page="/Account/Login"
+               class="btn btn-outline-light">
+
+                Login
+
+            </a>
+
+        </li>
+
+        <li class="nav-item">
+
+            <a asp-page="/Account/Register"
+               class="btn btn-warning">
+
+                Register
+
+            </a>
+
+        </li>
+    }
+
+</ul>

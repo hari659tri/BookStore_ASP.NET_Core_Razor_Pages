@@ -1,0 +1,201 @@
+@page
+@model BookStore.Pages.CartModel
+
+@{
+    ViewData["Title"] = "Shopping Cart";
+}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4 text-center">
+        🛒 Shopping Cart
+    </h2>
+
+    @if (Model.CartItems.Any())
+    {
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>Book</th>
+
+                                <th width="120">Price</th>
+
+                                <th width="170">Quantity</th>
+
+                                <th width="120">Total</th>
+
+                                <th width="120">Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        @foreach (var item in Model.CartItems)
+                        {
+                            <tr>
+
+                                <td class="fw-semibold">
+                                    @item.Title
+                                </td>
+
+                                <td>
+                                    <span class="text-success fw-bold">
+                                        ₹@item.Price
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <form method="post"
+                                          asp-page-handler="Decrease"
+                                          class="d-inline">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.BookId" />
+
+                                        <button class="btn btn-outline-warning btn-sm">
+                                            -
+                                        </button>
+
+                                    </form>
+
+                                    <span class="mx-3 fw-bold">
+                                        @item.Quantity
+                                    </span>
+
+                                    <form method="post"
+                                          asp-page-handler="Increase"
+                                          class="d-inline">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.BookId" />
+
+                                        <button class="btn btn-outline-success btn-sm">
+                                            +
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                                <td class="fw-bold text-success">
+                                    ₹@item.Total
+                                </td>
+
+                                <td>
+
+                                    <form method="post"
+                                          asp-page-handler="Remove">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.BookId" />
+
+                                        <button class="btn btn-outline-danger btn-sm">
+                                            Remove
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card shadow mt-4">
+
+            <div class="card-body">
+
+                <div class="row align-items-center">
+
+                    <div class="col-md-6">
+
+                        <h3>
+                            Grand Total
+                        </h3>
+
+                        <h2 class="text-success">
+                            ₹@Model.GrandTotal
+                        </h2>
+
+                    </div>
+
+                    <div class="col-md-6 text-md-end">
+
+                        <form method="post"
+                              asp-page-handler="Clear"
+                              class="d-inline">
+
+                            <button class="btn btn-outline-danger">
+                                🗑 Clear Cart
+                            </button>
+
+                        </form>
+
+                        <a asp-page="/Index"
+                           class="btn btn-secondary">
+                            Continue Shopping
+                        </a>
+
+                        <a asp-page="/Checkout"
+                           class="btn btn-success">
+                            Checkout →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    }
+    else
+    {
+        <div class="card shadow">
+
+            <div class="card-body text-center">
+
+                <h3>
+                    🛒 Your cart is empty
+                </h3>
+
+                <p class="text-muted">
+                    Add some books to start shopping.
+                </p>
+
+                <a asp-page="/Index"
+                   class="btn btn-primary btn-lg">
+                    Browse Books
+                </a>
+
+            </div>
+
+        </div>
+    }
+
+</div>

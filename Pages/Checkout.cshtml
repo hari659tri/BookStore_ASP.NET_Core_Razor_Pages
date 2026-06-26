@@ -1,0 +1,146 @@
+@page
+@model BookStore.Pages.CheckoutModel
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">
+        💳 Checkout
+    </h2>
+
+    <div class="row">
+
+        <!-- Order Items -->
+
+        <div class="col-lg-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">
+                        Order Summary
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Book</th>
+
+                                    <th>Price</th>
+
+                                    <th>Quantity</th>
+
+                                    <th>Total</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            @foreach (var item in Model.CartItems)
+                            {
+                                <tr>
+
+                                    <td class="fw-semibold">
+                                        @item.Title
+                                    </td>
+
+                                    <td>
+                                        ₹@item.Price
+                                    </td>
+
+                                    <td>
+                                        @item.Quantity
+                                    </td>
+
+                                    <td class="text-success fw-bold">
+                                        ₹@item.Total
+                                    </td>
+
+                                </tr>
+                            }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Payment Summary -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white">
+
+                    <h5 class="mb-0">
+                        Payment Summary
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <span>Total Amount</span>
+
+                        <strong class="text-success">
+                            ₹@Model.GrandTotal
+                        </strong>
+
+                    </div>
+
+                    <hr />
+
+                    <div class="alert alert-info">
+
+                        Secure payment powered by Stripe.
+
+                    </div>
+
+                    <form method="post">
+
+                        <button class="btn btn-success btn-lg w-100">
+
+                            Continue To Payment →
+
+                        </button>
+
+                    </form>
+
+                    <a asp-page="/Cart"
+                       class="btn btn-outline-secondary w-100 mt-2">
+
+                        ← Back To Cart
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

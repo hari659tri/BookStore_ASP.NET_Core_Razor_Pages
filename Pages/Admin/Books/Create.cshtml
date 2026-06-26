@@ -1,0 +1,72 @@
+@page
+@model BookStore.Pages.Admin.Books.CreateModel
+
+@{
+    ViewData["Title"] = "Add Book";
+}
+
+<h2 class="mb-4">Add Book</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Book.Title" class="form-label"></label>
+        <input asp-for="Book.Title" class="form-control" />
+        <span asp-validation-for="Book.Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Book.Author" class="form-label"></label>
+        <input asp-for="Book.Author" class="form-control" />
+        <span asp-validation-for="Book.Author" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Book.Price" class="form-label"></label>
+        <input asp-for="Book.Price" class="form-control" />
+        <span asp-validation-for="Book.Price" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Book.StockQuantity" class="form-label"></label>
+        <input asp-for="Book.StockQuantity" class="form-control" />
+        <span asp-validation-for="Book.StockQuantity" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Book.CategoryId" class="form-label"></label>
+        <select asp-for="Book.CategoryId"
+                asp-items="Model.CategoryList"
+                class="form-select">
+            <option value="">-- Select Category --</option>
+        </select>
+        <span asp-validation-for="Book.CategoryId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Book.Description" class="form-label"></label>
+        <textarea asp-for="Book.Description"
+                  rows="4"
+                  class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Book Image</label>
+        <input asp-for="ImageFile" type="file" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Save
+    </button>
+
+    <a asp-page="Index" class="btn btn-secondary">
+        Back
+    </a>
+
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

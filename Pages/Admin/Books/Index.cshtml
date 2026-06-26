@@ -1,0 +1,156 @@
+﻿@page
+@model BookStore.Pages.Admin.Books.IndexModel
+
+@{
+    ViewData["Title"] = "Books";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Books</h2>
+
+        <a asp-page="Create" class="btn btn-primary">
+            Add Book
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <form method="get" class="row mb-3">
+
+        <div class="col-md-4">
+            <input asp-for="Search"
+                   class="form-control"
+                   placeholder="Search by title or author..." />
+        </div>
+
+        <div class="col-auto">
+            <button type="submit" class="btn btn-dark">
+                Search
+            </button>
+        </div>
+
+        <div class="col-auto">
+            <a asp-page="Index" class="btn btn-secondary">
+                Reset
+            </a>
+        </div>
+
+    </form>
+
+    <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th width="230">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @if (Model.Books.Any())
+            {
+                @foreach (var item in Model.Books)
+                {
+                    <tr>
+
+                        <td width="90">
+
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl"
+                                     width="60"
+                                     height="80"
+                                     class="img-thumbnail" />
+                            }
+                            else
+                            {
+                                <span>No Image</span>
+                            }
+
+                        </td>
+
+                        <td>@item.Title</td>
+
+                        <td>@item.Author</td>
+
+                        <td>@item.Category?.Name</td>
+
+                        <td>₹@item.Price</td>
+
+                        <td>@item.StockQuantity</td>
+
+                        <td>
+
+                            <a asp-page="Details"
+                               asp-route-id="@item.Id"
+                               class="btn btn-info btn-sm">
+                                Details
+                            </a>
+
+                            <a asp-page="Edit"
+                               asp-route-id="@item.Id"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-page="Delete"
+                               asp-route-id="@item.Id"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center">
+                        No books found.
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav>
+            <ul class="pagination justify-content-center">
+
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+
+                        <a class="page-link"
+                           asp-page="Index"
+                           asp-route-PageNumber="@i"
+                           asp-route-Search="@Model.Search">
+                            @i
+                        </a>
+
+                    </li>
+                }
+
+            </ul>
+        </nav>
+    }
+
+</div>

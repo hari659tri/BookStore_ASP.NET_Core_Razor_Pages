@@ -1,0 +1,22 @@
+@page
+@model BookStore.Pages.Profile.IndexModel
+
+<h2 class="mb-4">My Profile</h2>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <p>
+            <strong>Name :</strong>
+            @Model.UserInfo.UserName
+        </p>
+
+        <p>
+            <strong>Email :</strong>
+            @Model.UserInfo.Email
+        </p>
+
+    </div>
+
+</div>
