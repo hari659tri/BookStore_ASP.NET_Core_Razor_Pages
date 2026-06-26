@@ -88,5 +88,9 @@ ZIP:
 EMAIL: admin@bookstore.com 
 Password: Admin@123
 
+// default login
+test@gmail.com 
+pwd:Hari1234
+
 
 
